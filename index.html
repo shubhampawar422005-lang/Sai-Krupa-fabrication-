@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sai Kripa Fabrication - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sai Kripa Fabrication</h1>
+    <p>Strong Steel. Strong Trust.</p>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="purchase.html">Purchase</a>
+    <a href="feedback.html">Feedback</a>
+</nav>
+
+
+
+    <!-- Services Section -->
+    <div class="card">
+        <h2 style="text-align:center;">Our Services</h2>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-around; margin-top:20px;">
+            
+            <div style="width:250px; margin:10px; text-align:center;">
+                <h3>Steel Gates</h3>
+                <p>Custom-designed strong and stylish gates for homes and industries.</p>
+            </div>
+
+            <div style="width:250px; margin:10px; text-align:center;">
+                <h3>Railings</h3>
+                <p>Durable and elegant stair and balcony railings.</p>
+            </div>
+
+            <div style="width:250px; margin:10px; text-align:center;">
+                <h3>Industrial Sheds</h3>
+                <p>Heavy-duty sheds built with high-grade steel material.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="card">
+        <h2 style="text-align:center;">Why Choose Sai Kripa Fabrication?</h2>
+        <ul style="margin-top:15px;">
+            <li>✔ Skilled and Experienced Team</li>
+            <li>✔ High-Quality Materials</li>
+            <li>✔ Affordable Pricing</li>
+            <li>✔ On-Time Project Completion</li>
+        </ul>
+    </div>
+
+</div>
+
+
+<h2>Customer Feedback</h2>
+<div id="feedbackDisplay"></div>
+
+<script>
+let feedbackList = JSON.parse(localStorage.getItem("feedback")) || [];
+let output = "";
+
+feedbackList.forEach(function(item){
+    output += "<p><b>" + item.name + ":</b> " + item.message + "</p>";
+});
+
+document.getElementById("feedbackDisplay").innerHTML = output;
+</script>
+<footer>
+    <p>© 2026 Sai Kripa Fabrication | Built with Quality & Trust</p>
+</footer>
+</body>
+</html>

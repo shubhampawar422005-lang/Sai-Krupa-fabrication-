@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback - Sai Kripa Fabrication</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Toast Style */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #28a745;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 15px;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 16px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Customer Feedback</h1>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="purchase.html">Purchase</a>
+    <a href="feedback.html">Feedback</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <form onsubmit="return submitFeedback()">
+            
+            <label>Your Name:</label>
+            <input type="text" id="name" required>
+
+            <label>Your Feedback:</label>
+            <textarea rows="5" id="message" required></textarea>
+
+            <input type="submit" value="Submit Feedback">
+        </form>
+
+    </div>
+</div>
+
+<!-- Toast Message -->
+<div id="toast">Thank you! Feedback submitted successfully.</div>
+
+<script>
+function submitFeedback() {
+    var toast = document.getElementById("toast");
+
+    toast.className = "show";
+
+    setTimeout(function(){
+        toast.className = toast.className.replace("show", "");
+    }, 3000);
+
+    document.querySelector("form").reset();
+
+    return false; // Prevent page reload
+}
+</script>
+
+</body>
+</html>
